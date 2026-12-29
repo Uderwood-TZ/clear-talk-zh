@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <strong>中文</strong>　·　<a href="#english">English</a>　 ·　 <a href="#安装">安装</a>　 ·　 <a href="#三种用法">用法</a>　 ·　 <a href="#上游与许可">来源</a>
+  <strong>中文</strong>　·　<a href="#english">English</a>　 ·　 <a href="#五题实测">五题实测</a>　 ·　 <a href="#安装">安装</a>　 ·　 <a href="#三种用法">用法</a>　 ·　 <a href="#上游与许可">来源</a>
 </p>
 
 <p align="center">
@@ -28,6 +28,55 @@
 **可以说这次高了 1 个百分点。** 要看优势稳不稳定，还得在相同的数据划分和训练条件下多跑几次，看看每次相差多少。
 
 这两段是说明写法的例子。实际回答会随模型、题目和项目指令变化。
+
+## 五题实测
+
+**五题都变短了，字符总数减少 14.8%，核对的关键结论和推导步骤都保留了。** 最明显的变化是有些地方更快说到了读者卡住的那一步。前三题仍有多余的开场白。
+
+| 回答总长度 | Markdown 标题数 | 通过下表核对的题数 |
+| :---: | :---: | :---: |
+| 19,303 → **16,448** 字符 | 32 → **27** | 5/5 → **5/5** |
+
+<img width="100%" src="assets/five-problems.svg" alt="五题融合前后字符数，XXZ 2877 到 2163，动量 3913 到 3326，磁通 4138 到 3716，SSH 6094 到 5482，Berry 2281 到 1761">
+
+### 哪些话读起来更自然
+
+下面摘录两版回答中解释同一步的原句，省去加粗标记，公式改用行内排版。
+
+| 题目 | 融合前 | 融合后 |
+| --- | --- | --- |
+| 磁通环 | 有磁通时，任意弱的吸引都能产生负能态，这句话一般不再成立。只有 $\theta=0$ 时才成立。 | 只有当磁通对应的相位 $\theta=0$ 时，任意弱的吸引都能产生负能态。 |
+| SSH 链 | 有限 $N$ 时，$v<w$ 并不足以保证存在一对严格落在体能隙内的能级。 | 有限 $N$ 时，$v<w$ 还不够。 |
+| Berry 相位 | 关键在于，哈密顿量走了一圈回到原点，你选的基态波函数却没有回到原点。 | 哈密顿量回到了原点，波函数却变了个负号。 |
+
+**Berry 相位这句最有说服力。** “没回到原点”还得让读者自己想差在哪儿。“变了个负号”直接点出了漏掉的相位。SSH 那句单独看反而少了信息，紧跟着的公式才补齐了判据。前三题的融合版还先报了一遍准备怎么做，读起来仍有点像工作汇报。
+
+### 推导有没有缩水
+
+| 题目 | 两版都通过的核对点 |
+| --- | --- |
+| **01** · 八格点 XXZ 链 | 两种配对各有 $4!$ 种次序，区分能量分母后得到劈裂首项 $5J\lambda^4$，$k=0$ 态更低。 |
+| **02** · 九格点自旋链 | $k=0$ 和 $2\pi/3$ 子空间维数分别为 60 和 58。块内最低二重，全空间分别最低二重和四重，两版都说明了下界可达。 |
+| **03** · 磁通环与吸引点势 | $g_c=2(1-\cos\theta)/L$。仅当 $g>g_c$ 时有且只有一个负能态，临界零能态单重。两版也给出了临界斜率。 |
+| **04** · 有限长 SSH 链 | 严格隙内条件为 $r=v/w<N/(N+1)$。两版都推导了固定 $0<r<1$ 时的指数首项，并单独处理了 $r=1-c/N$ 的三种情形。 |
+| **05** · Berry 相位 | 实规范下局部联络为零，首尾相差负号，几何相位为 $\pi$。两版都区分了整体相位和干涉可见的相对相位。 |
+
+<details>
+<summary><strong>展开看最容易省掉的证明步骤，以及这次测试的局限</strong></summary>
+
+SSH 题少了 612 个字符。设衰减因子为 $t$，仅凭 $t\to r$ 无法推出 $t^N/r^N\to1$，因为指数也在增长。把两版符号统一后，关键估计都在。
+
+$$
+r<t\le r(1+1/N),\qquad t-r=(1-rt)t^{2N+1}=O_r(r^{2N+1}).
+$$
+
+因此 $t^N/r^N=1+O_r(Nr^{2N})$，这才得到 $E_{\min}\sim w(1-r^2)r^N$。这个估计只用于固定的 $0<r<1$。
+
+对照取自原配置保存的回答，复测使用本仓库的融合规则。每题每种配置各一次，题面和原有学术指令相同，均请求 `gpt-6.3-astra` 和 `xhigh`。逐题核对推导，部分结果另做了数值检验。标题按行首 Markdown 标题标记计数。
+
+总长度按原始 Markdown 字符统计，包含公式、标记和可见进度消息，合计少 **14.8%**。仅统计汉字（U+4E00–U+9FFF）为 4,383 → 3,826，少 **12.7%**。没有自然度盲评，也没有 Claude 对照。样本只能说明这五次复测没有发现上述数学内容退步，无法据此给自然度打分或推断整体推理能力不变。
+
+</details>
 
 ## 安装
 
@@ -89,7 +138,7 @@ python install.py --uninstall
 
 ## English
 
-[Back to Chinese ↑](#同一个问题两种说法) · [Combined rules](skills/clear-talk-zh/SKILL.md) · [License](LICENSE)
+[Back to Chinese ↑](#同一个问题两种说法) · [Five problems](#five-problem-check) · [Combined rules](skills/clear-talk-zh/SKILL.md) · [License](LICENSE)
 
 **Clear Talk ZH** is a Chinese conversation style for Codex. It combines the directness of [Talk Normal](https://github.com/hexiecs/talk-normal) with [Humanizer-zh](https://github.com/op7418/Humanizer-zh)'s attention to meaning, tone and evidence. Ask a quick question and get to the point. Ask about a derivation and get the conditions that make the tricky step work.
 
@@ -106,6 +155,55 @@ python install.py --uninstall
 **It scored one percentage point higher on this run.** To see whether the gain holds up, repeat the comparison with matched data splits and training conditions. Look at how much the difference varies across runs.
 
 These examples illustrate the intended style. The default rules respect the language you request.
+
+### Five-problem check
+
+**All five answers got shorter, with 14.8% fewer characters overall. Both versions passed the same mathematical checks.** Some explanations got to the sticking point faster. Three of the new replies still opened with a progress update.
+
+| Total length | Markdown headings | Problems passing the checks below |
+| :---: | :---: | :---: |
+| 19,303 → **16,448** characters | 32 → **27** | 5/5 → **5/5** |
+
+<img width="100%" src="assets/five-problems.svg" alt="Before and after character counts. XXZ 2877 to 2163, momentum 3913 to 3326, flux 4138 to 3716, SSH 6094 to 5482, Berry 2281 to 1761.">
+
+#### How the wording changed
+
+These are translations of excerpts from the Chinese runs. The chart measures the original Chinese answers.
+
+| Problem | Before | After |
+| --- | --- | --- |
+| Ring with flux | With flux, the claim that any attraction, however weak, produces a negative-energy state generally fails. It holds only at $\theta=0$. | An arbitrarily weak attraction produces a negative-energy state only when the flux phase is $\theta=0$. |
+| SSH chain | At finite $N$, $v<w$ does not guarantee a pair of levels strictly inside the bulk gap. | For finite $N$, $v<w$ alone isn’t enough. |
+| Berry phase | The key point is that the Hamiltonian returns to its starting point after one loop, but your choice of ground-state wavefunction does not. | The Hamiltonian came back to where it started. The wavefunction picked up a minus sign. |
+
+The **minus sign** is the clearest improvement. It tells the reader exactly what changed. The shorter SSH sentence depends on the formula that follows it. In the first three replies the model still announced its approach before answering, which made them sound more formal than necessary.
+
+#### Checking the derivations
+
+| Problem | Checks passed by both versions |
+| --- | --- |
+| **01** · Eight-site XXZ chain | Each pairing has $4!$ orderings. Accounting for different denominators gives a leading splitting of $5J\lambda^4$, with $k=0$ lower. |
+| **02** · Nine-site spin chain | The $k=0$ and $2\pi/3$ sectors have dimensions 60 and 58. The minimum multiplicity is two within each block and two and four respectively in the full space. Both answers establish attainability. |
+| **03** · Ring with flux and an attractive point potential | Exactly one negative-energy state exists for $g>g_c=2(1-\cos\theta)/L$ and none below or at threshold. Both answers recover a simple zero mode at threshold and the slope there. |
+| **04** · Finite SSH chain | The strict in-gap condition is $r=v/w<N/(N+1)$. Both answers derive the leading exponential for fixed $0<r<1$ and treat all three regimes of $r=1-c/N$. |
+| **05** · Berry phase | In a real gauge the connection vanishes locally. The endpoint sign gives a phase of $\pi$. Both answers distinguish a global phase from a relative phase visible in interference. |
+
+<details>
+<summary><strong>A proof step worth keeping, and what this test can tell us</strong></summary>
+
+The SSH reply lost 612 characters. Knowing that a decay factor $t$ tends to $r$ does not by itself give $t^N/r^N\to1$ because the exponent grows too. Both derivations include the following estimates, written here in common notation.
+
+$$
+r<t\le r(1+1/N),\qquad t-r=(1-rt)t^{2N+1}=O_r(r^{2N+1}).
+$$
+
+For fixed $0<r<1$, these give $t^N/r^N=1+O_r(Nr^{2N})$ and justify $E_{\min}\sim w(1-r^2)r^N$.
+
+We compared saved baseline answers with one fresh run per problem under the combined rules. Both sets used identical questions and the same existing academic instructions, with `gpt-6.3-astra` and `xhigh` requested throughout. We checked the derivations against the points above and spot-checked selected results numerically. Heading counts use line-leading Markdown heading markers.
+
+Raw Markdown length fell **14.8%**, including formulas, markup and visible progress messages. Counting only Han characters in U+4E00–U+9FFF gave 4,383 → 3,826, down **12.7%**. There was no blind reader study or Claude comparison. These five pairs show no loss on the checks above. They cannot quantify naturalness or establish unchanged reasoning ability in general.
+
+</details>
 
 ### Install
 
