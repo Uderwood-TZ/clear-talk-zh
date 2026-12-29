@@ -1,0 +1,6 @@
+interface:
+  display_name: "Talk Normal"
+  short_description: "按需使用 Talk Normal 的上游原版提示词精简日常答复。"
+  default_prompt: "用 $talk-normal 直接回答这个问题。"
+policy:
+  allow_implicit_invocation: false
